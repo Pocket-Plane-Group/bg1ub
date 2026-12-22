@@ -56,7 +56,7 @@
 
     /* Shutdown of D and BAF after BG1 content for BGT and BGEE-SoD */
     // Preserve BG1UB's BGEE scope: BG1 content closes when SoD begins.
-    OUTER_SPRINT ~BGT_VAR~ ~GlobalLT("EndofBG1","GLOBAL",1)~
+    OUTER_SPRINT ~BGT_VAR~ ~GlobalLT("ENDOFBG1","GLOBAL",2)~
 
     /* DVs are the same for Tutu/BGT, except for Imoen */
     OUTER_SPRINT "IMOEN_DV" "imoen2"
