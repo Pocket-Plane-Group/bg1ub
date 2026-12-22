@@ -89,7 +89,7 @@
     END
     ACTION_IF GAME_IS ~eet~ THEN BEGIN //eet
         PRINT ~EET detected~
-        INCLUDE ~bg1ub/lib/g3_eet_cpmvars.tpa~
+        INCLUDE ~EET/other/cpmvars/eet_cpmvars.tpa~
         INCLUDE ~bg1ub/lib/rr_tutubgtbgee_addvars.tpa~
     END
     ACTION_IF !(GAME_IS ~bg1 totsc bgt bgee eet tutu tutu_totsc~) THEN BEGIN //Not a supported game
