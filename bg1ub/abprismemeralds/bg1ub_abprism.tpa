@@ -31,12 +31,12 @@ ACTION_IF GAME_IS ~bgt~ THEN BEGIN
  INCLUDE ~bg1ub/abprismemeralds/tph/prism_bgt_addvars.tpa~
 END
 
-ACTION_IF GAME_IS ~bgee~ THEN BEGIN
+ACTION_IF GAME_IS ~bgee eet~ THEN BEGIN
  INCLUDE ~bg1ub/abprismemeralds/tph/prism_bgee_addvars.tpa~
  ADD_JOURNAL EXISTING TITLE (#31383) @127 @128 @129 @130 @131 @132 @133 @134 USING ~bg1ub/tra/%LANGUAGE%/ubprism.tra~
 END
 
-ACTION_IF GAME_IS ~tutu tutu_totsc bgt bgee~ THEN BEGIN
+ACTION_IF GAME_IS ~tutu tutu_totsc bgt bgee eet~ THEN BEGIN
   //BG2 Method specific variables
   OUTER_SET fj_flags = 0b00100001
   OUTER_SPRINT abContainerEnable ~DestroyItem("abgfEyeL")
@@ -232,7 +232,7 @@ COPY_EXISTING ~%tutu_var%oublek.dlg~ override
    REPLACE 99999218 @218
    REPLACE 99999216 @216
   END
-  PATCH_IF (GAME_IS ~tutu tutu_totsc bgee~) BEGIN
+  PATCH_IF (GAME_IS ~tutu tutu_totsc bgee eet~) BEGIN
    REPLACE 99999210 @127
    REPLACE 99999211 @128
    REPLACE 99999212 @129

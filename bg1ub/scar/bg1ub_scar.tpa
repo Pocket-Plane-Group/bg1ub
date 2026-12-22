@@ -1,11 +1,11 @@
 ///// Scar and the Sashenstar's Daughter               \\\\\
 /////        - Scar Quest Extention(s)                 \\\\\
 
-ACTION_IF NOT GAME_IS ~bgee~ THEN BEGIN
+ACTION_IF NOT GAME_IS ~bgee eet~ THEN BEGIN
 	COMPILE EVALUATE_BUFFER ~bg1ub/scar/ubscar_classic.d~ USING ~bg1ub/tra/%LANGUAGE%/ubscar.tra~
 END
 COMPILE EVALUATE_BUFFER ~bg1ub/scar/ubscar.d~
-ACTION_IF NOT GAME_IS ~bgee~ THEN BEGIN
+ACTION_IF NOT GAME_IS ~bgee eet~ THEN BEGIN
 	COMPILE EVALUATE_BUFFER ~bg1ub/scar/ubscar_fixes.d~
 END
 
@@ -110,7 +110,7 @@ COPY_EXISTING ~%ESewers%.ARE~ ~override~
 BUT_ONLY
 
 /* BGEE Only: Remove RING19MA from SewerOgre since we replace it with UBSCARIN for the quest */
-ACTION_IF GAME_IS ~bgee~ THEN BEGIN
+ACTION_IF GAME_IS ~bgee eet~ THEN BEGIN
 	COPY_EXISTING ~OGRMBA.CRE~ ~override~
 		REMOVE_CRE_ITEM ~RING19MA~
 	BUT_ONLY

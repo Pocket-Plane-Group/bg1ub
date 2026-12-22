@@ -338,7 +338,7 @@ BEGIN @0 DESIGNATED 0 LABEL bg1ub-IceIslLevelTwoRestoration
 // Website:
 
 // variables not set yet
-REQUIRE_PREDICATE GAME_IS ~totsc tutu_totsc bgt bgee~ @1
+REQUIRE_PREDICATE GAME_IS ~totsc tutu_totsc bgt bgee eet~ @1
 
 COPY ~bg1ub/bg1ubplaceholder~ ~override/BG1UBIceIsland.UB~
 INCLUDE ~bg1ub/ar1010/bg1ub_ar1010.tpa~
@@ -352,7 +352,7 @@ INCLUDE ~bg1ub/ar1010/bg1ub_ar1010.tpa~
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 BEGIN @2 DESIGNATED 1 LABEL bg1ub-MysteriousVial
-REQUIRE_PREDICATE NOT (FILE_EXISTS_IN_GAME ~bdentboy.cre~) @90016 // Check for BGEEv2.5
+REQUIRE_PREDICATE (NOT FILE_EXISTS_IN_GAME ~bdentboy.cre~) AND (NOT GAME_IS ~eet~) @90016 // Check for BGEEv2.5
 
 // Author: SimDing0
 // Email: SimDing0@hotmail.com
@@ -370,7 +370,7 @@ INCLUDE ~bg1ub/vial/bg1ub_vial.tpa~
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 BEGIN @3 DESIGNATED 2 LABEL bg1ub-AdditionalElminsterEncounter
-REQUIRE_PREDICATE (NOT GAME_IS ~bgt bgee~) @90019  // Fixed in BGEE + BGT
+REQUIRE_PREDICATE (NOT GAME_IS ~bgt bgee eet~) @90019  // Fixed in BGEE/EET + BGT
 
 // Author: SimDing0
 // Email: SimDing0@hotmail.com
@@ -395,7 +395,7 @@ LAF replacetext_area_script STR_VAR area="%FriendlyArmInn%" oldtext=~Global("Elm
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 BEGIN @4 DESIGNATED 3 LABEL bg1ub-AngeloNoticesSharteel
-REQUIRE_PREDICATE (NOT GAME_IS ~bgee~) @90016  // Fixed in BGEE
+REQUIRE_PREDICATE (NOT GAME_IS ~bgee eet~) @90016  // Fixed in BGEE
 //FORBID_FILE ~override/X#BG1NPCPhase2.G3~ @90000
 
 // Author: Ascension64
@@ -418,7 +418,7 @@ LAF extend_area_script STR_VAR area="%SWBaldursGate_FlamingFistHQ_L1%" bottom="b
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 BEGIN @5 DESIGNATED 4 LABEL bg1ub-FinishableKagainCaravanQuest
-REQUIRE_PREDICATE NOT (FILE_EXISTS_IN_GAME ~bdentboy.cre~) @90016 // Check for BGEEv2.5
+REQUIRE_PREDICATE (NOT FILE_EXISTS_IN_GAME ~bdentboy.cre~) AND (NOT GAME_IS ~eet~) @90016 // Check for BGEEv2.5
 FORBID_FILE ~override/X#BG1NPCPhase2.G3~ @90000
 
 // Author: Ascension64
@@ -440,7 +440,7 @@ INCLUDE ~bg1ub/kagain/bg1ub_kagain.tpa~
 BEGIN @7 DESIGNATED 5 LABEL bg1ub-CoranWyverns
 /*REQUIRE_PREDICATE NOT ((FILE_EXISTS_IN_GAME ~corwyvrn.cre~) OR (GAME_IS ~bgt~)) @90019 // Check for BGEEv2 or BGT
 */
-REQUIRE_PREDICATE NOT (FILE_EXISTS_IN_GAME ~corwyvrn.cre~) @90016
+REQUIRE_PREDICATE (NOT FILE_EXISTS_IN_GAME ~corwyvrn.cre~) AND (NOT GAME_IS ~eet~) @90016
 
 FORBID_FILE ~override/X#BG1NPCCore.G3~ @90001
 
@@ -460,7 +460,7 @@ INCLUDE ~bg1ub/coran/bg1ub_coran.tpa~
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 BEGIN @8 DESIGNATED 6 LABEL bg1ub-KivanTazok
-REQUIRE_PREDICATE NOT (FILE_EXISTS_IN_GAME ~bdentboy.cre~) @90016 // Check for BGEEv2.5
+REQUIRE_PREDICATE (NOT FILE_EXISTS_IN_GAME ~bdentboy.cre~) AND (NOT GAME_IS ~eet~) @90016 // Check for BGEEv2.5
 FORBID_FILE ~override/X#BG1NPCPhase2.G3~ @90000
 
 // Author: SimDing0
@@ -481,7 +481,7 @@ EXTEND_BOTTOM ~%tutu_var%kivan.bcs~ ~bg1ub/kivan/ubkivan.baf~
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 BEGIN @9 DESIGNATED 7 LABEL bg1ub-BranwenTranzig
-REQUIRE_PREDICATE NOT (FILE_EXISTS_IN_GAME ~bdentboy.cre~) @90016 // Check for BGEEv2.5
+REQUIRE_PREDICATE (NOT FILE_EXISTS_IN_GAME ~bdentboy.cre~) AND (NOT GAME_IS ~eet~) @90016 // Check for BGEEv2.5
 FORBID_FILE ~override/X#BG1NPCPhase2.G3~ @90000
 
 // Author: SimDing0
@@ -501,7 +501,7 @@ COMPILE EVALUATE_BUFFER ~bg1ub/branwen/ubbranwen.d~
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 BEGIN @10 DESIGNATED 8 LABEL bg1ub-SafanaFlirt
-REQUIRE_PREDICATE (NOT GAME_IS ~bgee~) @90016  // Fixed in BGEE
+REQUIRE_PREDICATE (NOT GAME_IS ~bgee eet~) @90016  // Fixed in BGEE
 
 // Author: Dudley
 // Email:
@@ -519,7 +519,7 @@ INCLUDE ~bg1ub/safana/bg1ub_safana.tpa~
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 BEGIN @12 DESIGNATED 9 LABEL bg1ub-AppropriateAlbertRufieReward
-REQUIRE_PREDICATE (NOT GAME_IS ~bgee~) @90016  // Fixed in BGEE
+REQUIRE_PREDICATE (NOT GAME_IS ~bgee eet~) @90016  // Fixed in BGEE
 
 COPY ~bg1ub/bg1ubplaceholder~ ~override/BG1UBAlbert.UB~
 
@@ -533,7 +533,7 @@ COMPILE EVALUATE_BUFFER ~bg1ub/albert/albert.d~
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 BEGIN @13 DESIGNATED 10 LABEL bg1ub-PlaceEntarSilvershieldinHisHome
-REQUIRE_PREDICATE NOT (FILE_EXISTS_IN_GAME ~bdentboy.cre~) @90016 // Check for BGEEv2.5
+REQUIRE_PREDICATE (NOT FILE_EXISTS_IN_GAME ~bdentboy.cre~) AND (NOT GAME_IS ~eet~) @90016 // Check for BGEEv2.5
 
 // Author: SimDing0
 // Email: SimDing0@hotmail.com
@@ -612,7 +612,7 @@ INCLUDE ~bg1ub/edie/bg1ub_edie.tpa~
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 BEGIN @22 DESIGNATED 15 LABEL bg1ub-FlamingFistMercenaryReinforcements
-REQUIRE_PREDICATE (NOT GAME_IS ~bgee~) @90016  // Fixed in BGEE
+REQUIRE_PREDICATE (NOT GAME_IS ~bgee eet~) @90016  // Fixed in BGEE
 
 // Author: devSin
 // Email:
@@ -685,7 +685,7 @@ INCLUDE ~bg1ub/dialogues/bg1ub_dialogues.tpa~
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 
 BEGIN @59 DESIGNATED 20 LABEL bg1ub-AudioRestorations
-REQUIRE_PREDICATE (NOT GAME_IS ~bgee~) @90016  // Fixed in BGEE
+REQUIRE_PREDICATE (NOT GAME_IS ~bgee eet~) @90016  // Fixed in BGEE
 
 // Author: devSin
 COPY ~bg1ub/bg1ubplaceholder~ ~override/BG1UBAudio.UB~
@@ -728,7 +728,7 @@ INCLUDE ~bg1ub/item/bg1ub_itemcorr.tpa~
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 BEGIN @100 DESIGNATED 23 LABEL bg1ub-AreaCorrectionsRestorations
-REQUIRE_PREDICATE (NOT GAME_IS ~bgee~) @90016  // Fixed in BGEE
+REQUIRE_PREDICATE (NOT GAME_IS ~bgee eet~) @90016  // Fixed in BGEE
 
 COPY ~bg1ub/bg1ubplaceholder~ ~override/BG1UBAreas.UB~
 INCLUDE ~bg1ub/area/bg1ub_areacorr.tpa~
@@ -742,7 +742,7 @@ INCLUDE ~bg1ub/area/bg1ub_areacorr.tpa~
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 BEGIN @101 DESIGNATED 24 LABEL bg1ub-PermanentCorpses
-REQUIRE_PREDICATE (NOT GAME_IS ~bgee~) @90016  // Fixed in BGEE
+REQUIRE_PREDICATE (NOT GAME_IS ~bgee eet~) @90016  // Fixed in BGEE
 
 // Author: devSin
 // Email:
@@ -760,7 +760,7 @@ INCLUDE ~bg1ub/creature/bg1ub_crecorpse.tpa~
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 BEGIN @102 DESIGNATED 25 LABEL bg1ub-ElvenCharmSleepRacialResistance
-REQUIRE_PREDICATE (NOT GAME_IS ~bgee~) @90016  // Fixed in BGEE
+REQUIRE_PREDICATE (NOT GAME_IS ~bgee eet~) @90016  // Fixed in BGEE
 REQUIRE_PREDICATE (GAME_IS ~totsc tutu_totsc bgt~) @1
 REQUIRE_PREDICATE !FILE_EXISTS_IN_GAME ~cdelfcm0.eff~ @90015
 
@@ -776,7 +776,7 @@ INCLUDE ~bg1ub/elfcharm/bg1ub_elfcharm.tpa~
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 BEGIN @103 DESIGNATED 26 LABEL bg1ub-OriginalSagaMusicPlaylistCorrections
-REQUIRE_PREDICATE (NOT GAME_IS ~bgee~) @90016  // Fixed in BGEE
+REQUIRE_PREDICATE (NOT GAME_IS ~bgee eet~) @90016  // Fixed in BGEE
 REQUIRE_PREDICATE NOT GAME_IS ~bgt~ @90015 //not needed for BGT, already fixed
 
 COPY ~bg1ub/bg1ubplaceholder~ ~override/BG1UBPlaylist.UB~
@@ -796,7 +796,7 @@ COPY ~bg1ub/music~ ~music~
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 BEGIN @104 DESIGNATED 27 LABEL bg1ub-SarevoksDiaryCorrections
-REQUIRE_PREDICATE (NOT GAME_IS ~bgee~) @90016  // Fixed in BGEE
+REQUIRE_PREDICATE (NOT GAME_IS ~bgee eet~) @90016  // Fixed in BGEE
 
 // Author: SixOfSpades
 // Email: sixospades@yahoo.com
@@ -817,7 +817,7 @@ INCLUDE ~bg1ub/diary/bg1ub_diary.tpa~
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 BEGIN @116 DESIGNATED 28 LABEL bg1ub-PrismEmeraldsTweak /* ~Prism and the Emeralds Tweak~ */
-REQUIRE_PREDICATE NOT (FILE_EXISTS_IN_GAME ~bdentboy.cre~) @90016 // Check for BGEEv2.5
+REQUIRE_PREDICATE (NOT FILE_EXISTS_IN_GAME ~bdentboy.cre~) AND (NOT GAME_IS ~eet~) @90016 // Check for BGEEv2.5
 
 INCLUDE ~bg1ub/abprismemeralds/bg1ub_abprism.tpa~
 
@@ -857,7 +857,7 @@ INCLUDE ~bg1ub/nimfur/bg1ub_nimfur.tpa~
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 /////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\/////\\\\\
 BEGIN @4100 DESIGNATED 31 LABEL bg1ub-RestoredElfsongTavernMovie /* ~Restored Elfsong Tavern Movie~ */
-REQUIRE_PREDICATE (NOT GAME_IS ~bgee~) @4101 // Unavailable for BGEE
+REQUIRE_PREDICATE (NOT GAME_IS ~bgee eet~) @4101 // Unavailable for BGEE
 FORBID_FILE ~data/JA#TAVER.MVE~ @90004
 
 INCLUDE ~bg1ub/tavern/bg1ub_tavern.tpa~
