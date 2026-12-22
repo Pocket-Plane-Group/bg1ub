@@ -311,7 +311,7 @@ END ELSE BEGIN  // BGEE
   BUT_ONLY
 END
 
-COPY_EXISTING ~%tutu_scriptbg%SENDAI.CRE~ ~override~ // Sendai Argrim
+COPY_EXISTING ~%tutu_scriptbg%SENDAI%eet_var%.CRE~ ~override~ // Sendai Argrim
 	REPLACE_CRE_ITEM "%tutu_var%SW1H22" #0 #0 #0 ~NONE~ ~WEAPON1~ EQUIP
 BUT_ONLY
 

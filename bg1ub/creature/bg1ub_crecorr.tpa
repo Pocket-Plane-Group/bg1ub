@@ -726,7 +726,7 @@ COPY_EXISTING ~%tutu_var%ANDRIS.CRE~ ~override~ // Andris (MAGE_MALE_HUMAN anima
               ~%MTOWUBSN%.CRE~ ~override~ // Commoner (STATIC_PEASANT_MAN_MATTE animation)
               ~%MTOWUBST%.CRE~ ~override~ // Commoner (STATIC_PEASANT_MAN_STOOL animation)
               ~%tutu_var%MTOWUBX.CRE~ ~override~ // Commoner (STATIC_PEASANT_MAN animation, AR1000: Ulgoth's Beard)
-              ~%tutu_scriptbg%TARNOR.CRE~ ~override~ // Tarnor (FIGHTER_MALE_DWARF animation)
+              ~%tutu_scriptbg%TARNOR%eet_var%.CRE~ ~override~ // Tarnor (FIGHTER_MALE_DWARF animation)
               ~%tutu_var%ULF.CRE~ ~override~ // Ulf (FIGHTER_MALE_ELF animation, AR0307.BCS: Merchant League)
   PATCH_IF (SOURCE_SIZE > 0x2d4) BEGIN
     WRITE_BYTE 0x237 1                  // Sex: Male
@@ -768,7 +768,7 @@ COPY_EXISTING ~%tutu_var%APPAR.CRE~ ~override~ // Skeleton (SKELETON animation, 
               ~%tutu_var%PLYOGRE.CRE~ ~override~ // Ogre (OGRE animation)
               ~%tutu_var%SKELET.CRE~ ~override~ // Skeleton (SKELETON animation)
               ~%tutu_scripts%PIDPHAS.CRE~ ~override~ // Astral Phase Spider (SPIDER_PHASE animation, AR0514: Durlag's Tower)
-              ~%tutu_var%STALKE.CRE~ ~override~ // Invisible Stalker (DOOM_GUARD animation, AR0146: Baldur's Gate, AR0161: Baldur's Gate, AR0509: Durlag's Tower)
+              ~%tutu_var%STALKE%eet_var%.CRE~ ~override~ // Invisible Stalker (DOOM_GUARD animation, AR0146: Baldur's Gate, AR0161: Baldur's Gate, AR0509: Durlag's Tower)
   PATCH_IF (SOURCE_SIZE > 0x2d4) BEGIN
     WRITE_BYTE 0x237 1                  // Sex: Male
     WRITE_BYTE 0x275 4                  // Gender: Neither

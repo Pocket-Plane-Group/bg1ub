@@ -13,6 +13,8 @@
     OUTER_SPRINT "bgdream5" "6"
     OUTER_SPRINT "bgdream6" "7"
     OUTER_SPRINT "tutu_var" ""
+    OUTER_SPRINT "eet_var" "_"
+    OUTER_SPRINT "eet_shield_a" "A"
     OUTER_SPRINT "tutu_scripta" "a"
     OUTER_SPRINT "tutu_scriptb" "b"
     OUTER_SPRINT "tutu_scriptbg" ""
@@ -53,6 +55,7 @@
     OUTER_SPRINT "tutu_star_sign" ""
 
     /* Shutdown of D and BAF after BG1 content for BGT and BGEE-SoD */
+    // Preserve BG1UB's BGEE scope: BG1 content closes when SoD begins.
     OUTER_SPRINT ~BGT_VAR~ ~GlobalLT("EndofBG1","GLOBAL",1)~
 
     /* DVs are the same for Tutu/BGT, except for Imoen */
@@ -718,6 +721,6 @@
     OUTER_SPRINT "FTOWUBSN" "FTOWUBSN"
     OUTER_SPRINT "MTOWUBSN" "MTOWUBSN"
     OUTER_SPRINT "MTOWUBST" "MTOWUBST"
-    OUTER_SPRINT "WILLIA" "WILLIA"
-    OUTER_SPRINT "WILLIAM" "WILLIAM"
+    OUTER_SPRINT "WILLIA" "WILLIA_"
+    OUTER_SPRINT "WILLIAM" "WILLIAM_"
 END

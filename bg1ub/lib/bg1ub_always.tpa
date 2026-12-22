@@ -4,6 +4,10 @@
     INCLUDE ~%MOD_FOLDER%/lib/cre_project_macros.tpa~
     INCLUDE ~%MOD_FOLDER%/lib/getcpmvar_macros.tpa~
 
+    // EET-specific resource suffixes; empty on every other supported platform.
+    OUTER_SPRINT "eet_var" ~~
+    OUTER_SPRINT "eet_shield_a" ~~
+
     APPEND ~state.ids~ ~0x00000FC0 STATE_REALLY_DEAD~ UNLESS ~STATE_REALLY_DEAD~
 
     /* SoD DLC check - Thanks, CamDawg! */
