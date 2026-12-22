@@ -4,6 +4,10 @@
     INCLUDE ~%MOD_FOLDER%/lib/cre_project_macros.tpa~
     INCLUDE ~%MOD_FOLDER%/lib/getcpmvar_macros.tpa~
 
+    // EET-specific resource suffixes; empty on every other supported platform.
+    OUTER_SPRINT "eet_var" ~~
+    OUTER_SPRINT "eet_shield_a" ~~
+
     APPEND ~state.ids~ ~0x00000FC0 STATE_REALLY_DEAD~ UNLESS ~STATE_REALLY_DEAD~
 
     /* SoD DLC check - Thanks, CamDawg! */
@@ -47,7 +51,7 @@
         LOAD_TRA "%MOD_FOLDER%/tra/%LANGUAGE%/bg1ub.tra"
     END
 
-    ACTION_IF ((GAME_IS ~bgee~) AND (FILE_EXISTS ~bg1ub/tra/%LANGUAGE%/extra_tmp_ee.tra~)) THEN BEGIN
+    ACTION_IF ((GAME_IS ~bgee eet~) AND (FILE_EXISTS ~bg1ub/tra/%LANGUAGE%/extra_tmp_ee.tra~)) THEN BEGIN
         COPY ~bg1ub/tra/%LANGUAGE%/extra_tmp_ee.tra~ ~bg1ub/tra/%LANGUAGE%/extra.tra~
             EVALUATE_BUFFER
       END ELSE BEGIN
@@ -79,12 +83,17 @@
         END //still bg1+totsc
     END
     ACTION_IF GAME_IS ~bgee~ THEN BEGIN //bgee
-          PRINT @90017
-          INCLUDE ~bg1ub/lib/g3_bgee_cpmvars.tpa~
+        PRINT @90017
+        INCLUDE ~bg1ub/lib/g3_bgee_cpmvars.tpa~
         INCLUDE ~bg1ub/lib/rr_tutubgtbgee_addvars.tpa~
     END
-    ACTION_IF !(GAME_IS ~bg1 totsc bgt bgee tutu tutu_totsc~) THEN BEGIN //Not a supported game
-         FAIL @90013
+    ACTION_IF GAME_IS ~eet~ THEN BEGIN //eet
+        PRINT ~EET detected~
+        INCLUDE ~bg1ub/lib/g3_eet_cpmvars.tpa~
+        INCLUDE ~bg1ub/lib/rr_tutubgtbgee_addvars.tpa~
+    END
+    ACTION_IF !(GAME_IS ~bg1 totsc bgt bgee eet tutu tutu_totsc~) THEN BEGIN //Not a supported game
+        FAIL @90013
     END
 
     // BGT/Tutu compatibility
@@ -95,21 +104,21 @@
         INCLUDE ~bg1ub/lib/BG1UBBGTTutuCompat.tph~
     END
 
-    // BGEE Fix Area Scripts for AR2400.BCS and AR2900.BCS
-    ACTION_IF (GAME_IS ~bgee~ AND !(FILE_EXISTS ~override/AY#BGEEARBCSFIX.000~) AND !(FILE_EXISTS_IN_GAME ~bdentboy.cre~)) THEN BEGIN //do once
+    // EE Fix Area Scripts for AR2400.BCS and AR2900.BCS (BG2400/BG2900 in EET)
+    ACTION_IF (GAME_IS ~bgee eet~ AND !(FILE_EXISTS ~override/AY#BGEEARBCSFIX.000~) AND !(FILE_EXISTS_IN_GAME ~bdentboy.cre~)) THEN BEGIN //do once
 
     COPY ~bg1ub/bg1ubplaceholder~ ~override/AY#BGEEARBCSFIX.000~
 
-    COPY_EXISTING ~AR2400.bcs~ ~override~
+    COPY_EXISTING ~%Peldvale%.bcs~ ~override~
         DECOMPILE_AND_PATCH BEGIN
               //Add Exists(Raiken) check to TazokSays script block
               REPLACE_TEXTUALLY ~Global("TazokSays","GLOBAL",1)~ ~Global("TazokSays","GLOBAL",1) Exists("Raiken")~
           END
 
-    COPY_EXISTING ~AR2900.bcs~ ~override~
+    COPY_EXISTING ~%Larswood%.bcs~ ~override~
         DECOMPILE_AND_PATCH BEGIN
               //Add Exists(Teven) check to TazokSays script block
               REPLACE_TEXTUALLY ~Global("TazokSays","GLOBAL",1)~ ~Global("TazokSays","GLOBAL",1) Exists("Teven")~
           END
 
-  END // BGEE Area Script Fix
+  END // EE Area Script Fix
