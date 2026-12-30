@@ -27,7 +27,7 @@ ACTION_IF NOT GAME_IS ~bgt~ THEN BEGIN //BG, BGEE and Tutu
     END
   BUT_ONLY
 
-  ACTION_IF GAME_IS ~tutu tutu_totsc bgee~ THEN BEGIN //Tutu BGEEv1
+  ACTION_IF GAME_IS ~tutu tutu_totsc bgee eet~ THEN BEGIN //Tutu BGEEv1
     COMPILE EVALUATE_BUFFER ~bg1ub/coran/cpm/Wyvern.d~
   END ELSE BEGIN //BG
     COMPILE ~bg1ub/coran/Wyvern.d~

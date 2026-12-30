@@ -49,7 +49,7 @@ REPLACE_ACTION_TEXT %tutu_var%SHARTE ~"SHARTEEL,~ ~"SHARTEEL"~ //5
 REPLACE_ACTION_TEXT %tutu_var%SHOAL ~CreateCreature("DROTH",\[2500.500\])~ ~CreateCreature("DROTH",[2500.500],0)~ //6, 7 error on no-TotSC
 REPLACE_ACTION_TEXT %tutu_var%SONNER ~^Global(HelpJebadoh","GLOBAL",2)~ ~SetGlobal("HelpJebadoh","GLOBAL",2)~ //8
 REPLACE_ACTION_TEXT %tutu_var%TAMOKO ~FRIENLY_LOWER~ ~FRIENDLY_LOWER~ //23
-REPLACE_ACTION_TEXT %tutu_scriptbg%VICONI ~"viconiap"~ ~"viconp"~ //13
+REPLACE_ACTION_TEXT %tutu_scriptbg%VICONI%eet_var% ~"viconiap"~ ~"viconp"~ //13
 
 //charm fixes
 REPLACE_TRIGGER_TEXT %tutu_var%BREVLI ~StateCheck(Myself,STATE_CHARMED)~ ~StateCheck(Myself,8192)

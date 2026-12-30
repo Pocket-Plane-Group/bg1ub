@@ -6,7 +6,7 @@ COPY_EXISTING ~%tutu_var%EDIE.CRE~ ~override~
   WRITE_ASCII 0x280 ~Edie~ #32     // Assigns death variable
 BUT_ONLY
 
-ACTION_IF GAME_IS ~tutu tutu_totsc bgt bgee~ THEN BEGIN
+ACTION_IF GAME_IS ~tutu tutu_totsc bgt bgee eet~ THEN BEGIN
   COMPILE EVALUATE_BUFFER ~bg1ub/edie/cpm/ubedie.d~
 END ELSE BEGIN
   COMPILE ~bg1ub/edie/ubedie.d~

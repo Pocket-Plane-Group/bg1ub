@@ -3,7 +3,7 @@
 // Email: SimDing0@hotmail.com
 // Website: http://www.pocketplane.net
 
-ACTION_IF GAME_IS ~tutu tutu_totsc bgee~ THEN BEGIN
+ACTION_IF GAME_IS ~tutu tutu_totsc bgee eet~ THEN BEGIN
 COMPILE EVALUATE_BUFFER ~bg1ub/vial/cpm/ubvial.d~
 
 END ELSE BEGIN

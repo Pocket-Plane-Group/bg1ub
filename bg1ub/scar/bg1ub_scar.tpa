@@ -1,15 +1,15 @@
 ///// Scar and the Sashenstar's Daughter               \\\\\
 /////        - Scar Quest Extention(s)                 \\\\\
 
-ACTION_IF NOT GAME_IS ~bgee~ THEN BEGIN
+ACTION_IF NOT GAME_IS ~bgee eet~ THEN BEGIN
 	COMPILE EVALUATE_BUFFER ~bg1ub/scar/ubscar_classic.d~ USING ~bg1ub/tra/%LANGUAGE%/ubscar.tra~
 END
 COMPILE EVALUATE_BUFFER ~bg1ub/scar/ubscar.d~
-ACTION_IF NOT GAME_IS ~bgee~ THEN BEGIN
+ACTION_IF NOT GAME_IS ~bgee eet~ THEN BEGIN
 	COMPILE EVALUATE_BUFFER ~bg1ub/scar/ubscar_fixes.d~
 END
 
-COPY_EXISTING ~%tutu_scriptbg%MISC79.ITM~ ~override/UBFEBODY.ITM~ // Create a unique item for the Sashenstar's daughter
+COPY_EXISTING ~%tutu_scriptbg%MISC79%eet_var%.ITM~ ~override/UBFEBODY.ITM~ // Create a unique item for the Sashenstar's daughter
 	SAY NAME1 @15
 	SAY NAME2 @15
 	SAY DESC @16
@@ -35,7 +35,7 @@ COPY_EXISTING ~%WSewers%.ARE~ ~override~
       			FOR (READ_LONG contOff + 0x44 itmCnt; itmCnt; itmCnt -= 0x1) BEGIN
         			READ_ASCII myItmOff itmRef // Item resource reference
         			PATCH_IF !("%itmRef%" STRING_COMPARE_CASE "%tutu_var%MISC80") BEGIN
-          				WRITE_ASCIIE myItmOff ~%tutu_scriptbg%MISC79~ #8 // Female body
+                          WRITE_ASCIIE myItmOff ~%tutu_scriptbg%MISC79%eet_var%~ #8 // Female body
         			END
         			myItmOff += 0x14
       			END
@@ -89,7 +89,7 @@ COPY_EXISTING ~%ESewers%.ARE~ ~override~
           				READ_ASCII myItmOff itmRef // Item resource reference
           				PATCH_IF !("%itmRef%" STRING_COMPARE_CASE "%tutu_var%MISC80") BEGIN
             				PATCH_IF (bodyCount == theBody) BEGIN
-              					WRITE_ASCIIE myItmOff ~%tutu_scriptbg%MISC79~ #8 // Female body
+                                  WRITE_ASCIIE myItmOff ~%tutu_scriptbg%MISC79%eet_var%~ #8 // Female body
             				END
             				bodyCount += 0x1
           				END
@@ -110,7 +110,7 @@ COPY_EXISTING ~%ESewers%.ARE~ ~override~
 BUT_ONLY
 
 /* BGEE Only: Remove RING19MA from SewerOgre since we replace it with UBSCARIN for the quest */
-ACTION_IF GAME_IS ~bgee~ THEN BEGIN
+ACTION_IF GAME_IS ~bgee eet~ THEN BEGIN
 	COPY_EXISTING ~OGRMBA.CRE~ ~override~
 		REMOVE_CRE_ITEM ~RING19MA~
 	BUT_ONLY
