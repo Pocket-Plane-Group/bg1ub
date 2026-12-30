@@ -17,7 +17,7 @@ IF
 	Global("UBNimFight","%Larswood%",0)
 THEN
 	RESPONSE #100
-		SetGlobal("UBNimFight","GLOBAL",1)
+		SetGlobal("UBNimFight","%Larswood%",1)
 		AttackReevaluate(LastAttackerOf(Myself),30)
 END
 
